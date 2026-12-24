@@ -4,6 +4,8 @@ title: Installation
 description: Learn how to self-host the Onloc device tracking server using Docker or Podman.
 ---
 
+import RandomStringGenerator from "@site/src/components/RandomStringGenerator";
+
 Only two installation methods are currently available to install Onloc. Either with [Docker](https://www.docker.com/) or [Podman](https://podman.io/). Both methods use the
 Onloc images hosted on [Docker Hub](https://hub.docker.com/u/calvicii/).
 
@@ -13,20 +15,37 @@ Onloc images hosted on [Docker Hub](https://hub.docker.com/u/calvicii/).
 Before proceeding, you need to [install Docker](https://docs.docker.com/engine/install/).
 :::
 
-1. Create a new directory.
+### Step 1 - Create a new directory
 
 ```
 mkdir ./onloc-app
 cd ./onloc-app
 ```
 
-2. Install the necessary files from the latest release.
+### Step 2 - Install the necessary files from the latest release
 
 ```
-curl -L -O https://github.com/onloc-app/onloc/releases/latest/download/docker-compose.yml
+curl -L -O https://github.com/onloc-app/onloc/releases/latest/download/compose.yml
+curl -L -o .env https://github.com/onloc-app/onloc/releases/latest/download/example.env
 ```
 
-3. Start the containers.
+#### Step 2.1 (optional, but highly recommended) - Change Postgres password
+
+Choose or generate a random password for the Postgres database before starting the containers for the first time. You can use the generator below, or choose your own password.
+
+<RandomStringGenerator />
+
+Open `.env` and replace the default value of `DB_PASSWORD` with your new password.
+
+:::tip
+If you choose your own password, stick to alphanumeric characters (`A-Za-z0-9`). Special characters like `$`, `#`, `:`, `/`, `@`, or spaces can break `.env` parsing or the database connection URL.
+:::
+
+:::note
+Postgres only sets this password when initializing a new database volume. Changing `DB_PASSWORD` in `.env` after the first start will not update an existing database's password.
+:::
+
+### Step 3 - Start the containers
 
 ```
 docker compose pull && docker compose up -d
@@ -38,20 +57,37 @@ docker compose pull && docker compose up -d
 Before proceeding, you need to [install Podman](https://podman.io/docs/installation/).
 :::
 
-1. Create a new directory.
+### Step 1 - Create a new directory
 
 ```
 mkdir ./onloc-app
 cd ./onloc-app
 ```
 
-2. Install the necessary files from the latest release.
+### Step 2 - Install the necessary files from the latest release
 
 ```
-curl -L -O https://github.com/onloc-app/onloc/releases/latest/download/docker-compose.yml
+curl -L -O https://github.com/onloc-app/onloc/releases/latest/download/compose.yml
+curl -L -o .env https://github.com/onloc-app/onloc/releases/latest/download/example.env
 ```
 
-3. Start the containers.
+#### Step 2.1 (optional, but highly recommended) - Change Postgres password
+
+Choose or generate a random password for the Postgres database before starting the containers for the first time. You can use the generator below, or choose your own password.
+
+<RandomStringGenerator />
+
+Open `.env` and replace the default value of `DB_PASSWORD` with your new password.
+
+:::tip
+If you choose your own password, stick to alphanumeric characters (`A-Za-z0-9`). Special characters like `$`, `#`, `:`, `/`, `@`, or spaces can break `.env` parsing or the database connection URL.
+:::
+
+:::note
+Postgres only sets this password when initializing a new database volume. Changing `DB_PASSWORD` in `.env` after the first start will not update an existing database's password.
+:::
+
+### Step 3 - Start the containers
 
 ```
 podman compose pull && podman compose up -d

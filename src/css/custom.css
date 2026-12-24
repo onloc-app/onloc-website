@@ -1,20 +1,53 @@
 @font-face {
-  font-family: 'Outfit';
-  src: url('/fonts/Outfit/Outfit-VariableFont_wght.ttf') format('truetype');
+  font-family: Outfit;
+  src: url("/fonts/Outfit/Outfit-VariableFont_wght.ttf") format("truetype");
   font-weight: 100 900;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Nunito';
-  src: url('/fonts/Nunito/Nunito-VariableFont_wght.ttf') format('truetype');
+  font-family: Nunito;
+  src: url("/fonts/Nunito/Nunito-VariableFont_wght.ttf") format("truetype");
   font-weight: 200 900;
   font-style: normal;
 }
 
+@font-face {
+  font-family: CommitMono;
+  src: url("/fonts/CommitMonoV143/CommitMono-400-Regular.otf")
+    format("opentype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: CommitMono;
+  src: url("/fonts/CommitMonoV143/CommitMono-400-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: CommitMono;
+  src: url("/fonts/CommitMonoV143/CommitMono-700-Regular.otf")
+    format("opentype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: CommitMono;
+  src: url("/fonts/CommitMonoV143/CommitMono-700-Italic.otf") format("opentype");
+  font-weight: 700;
+  font-style: italic;
+}
+
 :root {
-  --ifm-font-family-base: 'Outfit', 'Nunito', sans-serif;
-  --ifm-heading-font-family: var(--ifm-font-family-base);
+  --ifm-font-family-base: Outfit, Nunito, sans-serif;
+  --ifm-heading-font-family: Nunito, Outfit, sans-serif;
+  --ifm-font-family-monospace:
+    CommitMono, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
   --ifm-color-primary: #5546a0;
   --ifm-color-primary-dark: #4c3e90;
   --ifm-color-primary-darker: #483b88;

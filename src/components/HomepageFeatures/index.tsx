@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import clsx from "clsx";
 import Heading from "@theme/Heading";
 import styles from "./styles.module.css";
-import Link from "@docusaurus/Link";
 
 type FeatureItem = {
   title: string;
@@ -24,7 +23,14 @@ const FeatureList: FeatureItem[] = [
         }}
       >
         Let's you see your devices and send commands in real-time.
-        <div style={{ display: "flex", justifyContent: "center", gap: 8, flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            gap: 8,
+            flexWrap: "wrap",
+          }}
+        >
           <a
             href="https://f-droid.org/packages/app.onloc.android/"
             target="_blank"
